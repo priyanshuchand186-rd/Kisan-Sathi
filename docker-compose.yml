@@ -1,0 +1,9 @@
+services:
+  kisan-vyapar-saathi:
+    build: .
+    container_name: kisan-vyapar-saathi-ai
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+    restart: unless-stopped
