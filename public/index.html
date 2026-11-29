@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Voice-first farming and agricultural marketplace prototype">
+  <title>Kisan Vyapar Saathi AI</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Kisan Vyapar Saathi home">
+      <span class="brand-mark">🌱</span>
+      <span><strong>Kisan Vyapar</strong><small>Saathi AI</small></span>
+    </a>
+    <div class="top-actions">
+      <label class="language-label" for="languageSelect">Language</label>
+      <select id="languageSelect" aria-label="Choose language">
+        <option value="hi-IN">हिन्दी</option>
+        <option value="en-IN">English</option>
+      </select>
+      <span class="demo-pill">DEMO</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="profile-card">
+        <div class="avatar">👨‍🌾</div>
+        <div><strong id="profileTitle">Farmer Dashboard</strong><small>Welcome, Kisan!</small></div>
+      </div>
+      <nav aria-label="Main navigation">
+        <button class="nav-link active" data-section="home">🏠 <span>Overview</span></button>
+        <button class="nav-link" data-section="assistant">🎙️ <span>Voice Assistant</span></button>
+        <button class="nav-link" data-section="farming">🌾 <span>Season & Crop Care</span></button>
+        <button class="nav-link" data-section="market">📈 <span>Mandi Prices</span></button>
+        <button class="nav-link" data-section="marketplace">🛒 <span>Marketplace</span></button>
+      </nav>
+      <div class="sidebar-note">
+        <strong>Our mission</strong>
+        <p>From seed to market, make farming information easier to access.</p>
+      </div>
+    </aside>
+
+    <section class="content">
+      <section id="home" class="page-section">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">YOUR DIGITAL FARMING PARTNER</p>
+            <h1>Namaste, Kisan! <span>🌞</span></h1>
+            <p class="muted">Farming guidance, weather planning and market connections in one place.</p>
+          </div>
+          <button class="primary-button" data-go="assistant">🎙️ Ask your Saathi</button>
+        </div>
+
+        <div class="hero-card">
+          <div>
+            <span class="hero-tag">VOICE-FIRST FARMING ASSISTANT</span>
+            <h2>Grow smart.<br>Sell smart. Earn better.</h2>
+            <p>Ask a question in Hindi or English. Your Saathi will help you explore the next step.</p>
+            <button class="light-button" data-go="assistant">Start voice conversation →</button>
+          </div>
+          <div class="hero-illustration" aria-hidden="true">🌾👨‍🌾</div>
+        </div>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">QUICK ACCESS</p><h2>Your farming tools</h2></div>
+        </div>
+        <div class="tool-grid">
+          <button class="tool-card" data-go="farming"><span>🌦️</span><strong>Season & Weather</strong><small>Seasonal planning and rain guidance</small></button>
+          <button class="tool-card" data-go="farming"><span>🪴</span><strong>Crop Care</strong><small>Soil, seeds, fertilizer and pests</small></button>
+          <button class="tool-card" data-go="market"><span>📊</span><strong>Sell or Hold</strong><small>Understand sample market trends</small></button>
+          <button class="tool-card" data-go="marketplace"><span>🤝</span><strong>Find Buyers</strong><small>List crops and receive inquiries</small></button>
+        </div>
+
+        <div class="notice"><strong>Prototype notice:</strong> Market prices and weather examples in this demo are sample data, not live verified information.</div>
+      </section>
+
+      <section id="assistant" class="page-section hidden">
+        <div class="page-title"><p class="eyebrow">VOICE AI</p><h1>Talk to your Kisan Saathi</h1><p class="muted">Tap the microphone, speak naturally, or type your question.</p></div>
+        <div class="assistant-panel">
+          <div class="assistant-status"><span class="status-dot"></span><span id="assistantStatus">Ready to listen</span></div>
+          <div class="chat-window" id="chatWindow" aria-live="polite">
+            <div class="message assistant-message"><strong>🌱 Kisan Saathi</strong><p id="welcomeMessage">Namaste! Aap mujhse fasal, mausam, keet ya mandi ke baare mein pooch sakte hain.</p></div>
+          </div>
+          <div class="voice-controls">
+            <button id="micButton" class="mic-button" aria-label="Start voice input">🎙️</button>
+            <span>Tap to speak</span>
+          </div>
+          <form id="chatForm" class="chat-form">
+            <input id="chatInput" type="text" placeholder="Apna sawal yahan likhein..." autocomplete="off">
+            <button class="primary-button" type="submit">Send</button>
+          </form>
+          <div class="suggestion-row">
+            <button class="suggestion" data-question="Meri gehun ki fasal ke patte peele ho rahe hain">🌿 Crop problem</button>
+            <button class="suggestion" data-question="Is season mein kaunsi fasal lagaun?">🌾 Crop selection</button>
+            <button class="suggestion" data-question="Mandi mein gehun ka bhav kya hai?">📈 Mandi price</button>
+          </div>
+        </div>
+        <p class="small-note">Voice input availability depends on your browser and microphone permission. If voice is unavailable, use the text box.</p>
+      </section>
+
+      <section id="farming" class="page-section hidden">
+        <div class="page-title"><p class="eyebrow">FARMING SUPPORT</p><h1>Season & crop care</h1><p class="muted">A simple starting guide for planning your crop.</p></div>
+        <div class="info-grid">
+          <article class="info-card"><span class="large-icon">🌧️</span><h3>Seasonal planning</h3><p><strong>Kharif:</strong> Monsoon season crops such as soybean, paddy and maize.</p><p><strong>Rabi:</strong> Winter crops such as wheat, gram and mustard.</p><p><strong>Zaid:</strong> Short summer crops such as watermelon and cucumber.</p></article>
+          <article class="info-card"><span class="large-icon">💧</span><h3>Rain & irrigation</h3><p>Check a trusted local forecast before irrigation or spraying. Avoid spraying during rain or strong wind. Check soil moisture before watering.</p><span class="tag">General guidance</span></article>
+          <article class="info-card"><span class="large-icon">🧪</span><h3>Soil & fertilizer</h3><p>Use a soil test and crop growth stage to plan nutrients. Avoid applying fertilizer only by guesswork.</p><span class="tag">Soil-test based</span></article>
+          <article class="info-card"><span class="large-icon">🐛</span><h3>Pest & pesticide safety</h3><p>Identify the pest first. Use only a crop- and pest-approved product according to its label. Follow protective equipment, waiting period and local expert advice.</p><span class="tag warning-tag">Safety first</span></article>
+        </div>
+        <div class="form-card">
+          <h2>Ask for a basic crop plan</h2>
+          <form id="cropForm" class="field-grid">
+            <label>Crop<select id="cropChoice"><option>Wheat</option><option>Soybean</option><option>Gram</option><option>Mustard</option><option>Rice</option><option>Maize</option></select></label>
+            <label>Season<select id="seasonChoice"><option>Rabi</option><option>Kharif</option><option>Zaid</option></select></label>
+            <label>Soil type<select id="soilChoice"><option>Black soil</option><option>Alluvial soil</option><option>Sandy soil</option><option>Not sure</option></select></label>
+            <label>Location<input id="farmLocation" placeholder="e.g. Sehore, Madhya Pradesh"></label>
+            <button class="primary-button" type="submit">Create demo crop plan</button>
+          </form>
+          <div id="cropPlan" class="result-box hidden"></div>
+        </div>
+      </section>
+
+      <section id="market" class="page-section hidden">
+        <div class="page-title"><p class="eyebrow">MARKET INFORMATION</p><h1>Mandi prices & selling choices</h1><p class="muted">Compare sample prices before making a selling decision.</p></div>
+        <div class="notice warning-notice"><strong>Demo data only:</strong> These prices are fictional examples for prototype testing. Confirm current prices with an official mandi source before trading.</div>
+        <div id="marketTable" class="market-grid"></div>
+        <div class="form-card decision-card">
+          <h2>Smart Sell or Hold – demo assistant</h2>
+          <p class="muted">Choose a crop to see an example decision framework, not a price prediction.</p>
+          <label>Choose crop<select id="decisionCrop"><option>Wheat</option><option>Soybean</option><option>Gram</option><option>Mustard</option></select></label>
+          <button id="decisionButton" class="primary-button">Show decision guidance</button>
+          <div id="decisionResult" class="result-box hidden"></div>
+        </div>
+      </section>
+
+      <section id="marketplace" class="page-section hidden">
+        <div class="page-title"><p class="eyebrow">FARMER–BUYER CONNECTION</p><h1>Agricultural marketplace</h1><p class="muted">Create a sample crop listing for buyers to discover.</p></div>
+        <div class="marketplace-layout">
+          <form id="listingForm" class="form-card listing-form">
+            <h2>List your crop</h2>
+            <label>Crop name<input id="listingCrop" required placeholder="e.g. Wheat"></label>
+            <label>Quantity<input id="listingQuantity" required placeholder="e.g. 10 quintals"></label>
+            <label>Quality<input id="listingQuality" placeholder="e.g. FAQ"></label>
+            <label>Location<input id="listingLocation" required placeholder="Village, district"></label>
+            <label>Expected price<input id="listingPrice" required placeholder="e.g. ₹2,400 / quintal"></label>
+            <button class="primary-button" type="submit">Publish demo listing</button>
+            <p id="listingMessage" class="small-note"></p>
+          </form>
+          <div class="form-card">
+            <div class="section-heading"><h2>Available crop listings</h2><span class="tag">Demo marketplace</span></div>
+            <div id="listingContainer" class="listing-container"></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">Kisan Vyapar Saathi AI · Hackathon prototype · Demo information only</footer>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
