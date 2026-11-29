@@ -143,44 +143,108 @@ $("#languageSelect").addEventListener("change", event => {
 });
 
 function setupVoice() {
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SpeechRecognition) {
-    $("#micButton").addEventListener("click", () => {
-      $("#assistantStatus").textContent = translations[currentLanguage].notSupported;
-    });
-    return;
+  const micButton = $("#micButton");
+  const status = $("#assistantStatus");
+
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  let isListening = false;
+
+  function resetMic() {
+    isListening = false;
+    micButton.classList.remove("listening");
+    micButton.setAttribute("aria-pressed", "false");
   }
 
-  recognition = new SpeechRecognition();
-  recognition.continuous = false;
-  recognition.interimResults = false;
-  recognition.maxAlternatives = 1;
+  if (SpeechRecognition) {
+    recognition = new SpeechRecognition();
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
 
-  $("#micButton").addEventListener("click", () => {
+    recognition.onstart = () => {
+      isListening = true;
+      micButton.classList.add("listening");
+      micButton.setAttribute("aria-pressed", "true");
+      status.textContent = translations[currentLanguage].listening;
+    };
+
+    recognition.onresult = event => {
+      const transcript = event.results[0][0].transcript;
+
+      status.textContent =
+        `${translations[currentLanguage].heard}: ${transcript}`;
+
+      handleQuestion(transcript);
+    };
+
+    recognition.onerror = event => {
+      resetMic();
+
+      if (event.error !== "aborted") {
+        status.textContent =
+          `Voice input issue: ${event.error}. Please type instead.`;
+      }
+    };
+
+    recognition.onend = () => {
+      resetMic();
+
+      // Preserve the transcript or any error message.
+      if (
+        status.textContent === translations[currentLanguage].listening
+      ) {
+        status.textContent = translations[currentLanguage].ready;
+      }
+    };
+  }
+
+  micButton.addEventListener("click", () => {
+    const voice = window.speechSynthesis;
+
+    // If the chatbot is speaking, stop it.
+    if (voice && (voice.speaking || voice.pending)) {
+      voice.cancel();
+
+      if (isListening && recognition) {
+        recognition.abort();
+      }
+
+      resetMic();
+      status.textContent = translations[currentLanguage].ready;
+      return;
+    }
+
+    // If the microphone is listening, stop and discard recording.
+    if (isListening && recognition) {
+      recognition.abort();
+      resetMic();
+      status.textContent = translations[currentLanguage].ready;
+      return;
+    }
+
+    if (!recognition) {
+      status.textContent =
+        translations[currentLanguage].notSupported;
+      return;
+    }
+
+    // Otherwise, start listening.
     try {
       recognition.lang = currentLanguage;
       recognition.start();
-      $("#micButton").classList.add("listening");
-      $("#assistantStatus").textContent = translations[currentLanguage].listening;
+
+      isListening = true;
+      micButton.classList.add("listening");
+      micButton.setAttribute("aria-pressed", "true");
+      status.textContent = translations[currentLanguage].listening;
     } catch (error) {
-      $("#assistantStatus").textContent = "Microphone is busy. Please try again.";
+      resetMic();
+      status.textContent =
+        "Microphone is busy. Please try again.";
     }
   });
-
-  recognition.onresult = event => {
-    const transcript = event.results[0][0].transcript;
-    $("#assistantStatus").textContent = `${translations[currentLanguage].heard}: ${transcript}`;
-    handleQuestion(transcript);
-  };
-  recognition.onerror = event => {
-    $("#assistantStatus").textContent = `Voice input issue: ${event.error}. You can type instead.`;
-  };
-  recognition.onend = () => {
-    $("#micButton").classList.remove("listening");
-    if ($("#assistantStatus").textContent.includes("Listening")) {
-      $("#assistantStatus").textContent = translations[currentLanguage].ready;
-    }
-  };
 }
 
 function createCropPlan(event) {
