@@ -20,31 +20,6 @@ A voice-first farming and agricultural marketplace prototype for the hackathon.
 - Marketplace inquiries are demo interactions; no real buyer messages are sent.
 - Browser voice recognition support varies. Microphone permission and a compatible browser are required.
 
-## Run locally with Node.js
-
-Install Node.js 20 or newer, then run:
-
-```bash
-npm start
-```
-
-Open http://localhost:3000
-
-## Run with Docker
-
-Install Docker Desktop and start it. In this project folder run:
-
-```bash
-docker compose up --build
-```
-
-Open http://localhost:3000
-
-Stop the app with:
-
-```bash
-docker compose down
-```
 
 ## GitHub checklist
 
